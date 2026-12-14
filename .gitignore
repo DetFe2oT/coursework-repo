@@ -1,0 +1,19 @@
+# Локальные материалы курса
+/.course-materials/
+/CONTEXT.md
+
+# Maven и Java
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.zed/
+
+# Настройки окружения и логи
+.env
+.env.*
+!.env.example
+*.log
