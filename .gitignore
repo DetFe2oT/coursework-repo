@@ -1,6 +1,7 @@
 # Локальные материалы курса
 /.course-materials/
 /CONTEXT.md
+/DEVELOPMENT_PLAN.md
 
 # Maven и Java
 target/
