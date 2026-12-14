@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="244px" preserveAspectRatio="none" style="width:1028px;height:244px;" version="1.1" viewBox="0 0 1028 244" width="1028px" zoomAndPan="magnify"><defs/><g><!--MD5=[fee662a292a0353a69bd162820bae93b]
+entity User--><ellipse cx="58" cy="81.5" fill="#FEFECE" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M58,89.5 L58,116.5 M45,97.5 L71,97.5 M58,116.5 L45,131.5 M58,116.5 L71,131.5 " fill="none" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="104" x="6" y="146.9951">Пользователь</text><!--MD5=[e9dede37b31fdda9664526f66258b036]
+entity Browser--><rect fill="#E0F2FE" height="36.2969" style="stroke: #A80036; stroke-width: 1.5;" width="80" x="286.5" y="93"/><rect fill="#E0F2FE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="281.5" y="98"/><rect fill="#E0F2FE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="281.5" y="119.2969"/><text fill="#000000" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="60" x="296.5" y="115.9951">Браузер</text><!--MD5=[237c8348c151867f4562932ce94bba7a]
+entity Tournament--><rect fill="#DCFCE7" height="36.2969" style="stroke: #A80036; stroke-width: 1.5;" width="155" x="528" y="93"/><rect fill="#DCFCE7" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="523" y="98"/><rect fill="#DCFCE7" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="523" y="119.2969"/><text fill="#000000" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="135" x="538" y="115.9951">tournament-service</text><!--MD5=[004fd57cd258690e83d2a2872b50c9a6]
+entity Bracket--><rect fill="#DCFCE7" height="36.2969" style="stroke: #A80036; stroke-width: 1.5;" width="126" x="891" y="188"/><rect fill="#DCFCE7" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="886" y="193"/><rect fill="#DCFCE7" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="886" y="214.2969"/><text fill="#000000" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="106" x="901" y="210.9951">bracket-service</text><!--MD5=[f9ba5bf973e7832d2ce5ed59077b93f7]
+entity DB--><path d="M903.5,18.5 C903.5,8.5 954,8.5 954,8.5 C954,8.5 1004.5,8.5 1004.5,18.5 L1004.5,43.7969 C1004.5,53.7969 954,53.7969 954,53.7969 C954,53.7969 903.5,53.7969 903.5,43.7969 L903.5,18.5 " fill="#DBEAFE" style="stroke: #000000; stroke-width: 1.5;"/><path d="M903.5,18.5 C903.5,28.5 954,28.5 954,28.5 C954,28.5 1004.5,28.5 1004.5,18.5 " fill="none" style="stroke: #000000; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="81" x="913.5" y="45.4951">PostgreSQL</text><!--MD5=[7f2f8f021ba496bad1f94a1981c7f515]
+entity Cache--><path d="M924.5,98.5 C924.5,88.5 954,88.5 954,88.5 C954,88.5 983.5,88.5 983.5,98.5 L983.5,123.7969 C983.5,133.7969 954,133.7969 954,133.7969 C954,133.7969 924.5,133.7969 924.5,123.7969 L924.5,98.5 " fill="#FEE2E2" style="stroke: #000000; stroke-width: 1.5;"/><path d="M924.5,98.5 C924.5,108.5 954,108.5 954,108.5 C954,108.5 983.5,108.5 983.5,98.5 " fill="none" style="stroke: #000000; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="39" x="934.5" y="125.4951">Redis</text><!--MD5=[37a35b61759196cfb2dc42f58845c5d3]
+entity Prom--><rect fill="#FFEDD5" height="36.2969" style="stroke: #A80036; stroke-width: 1.5;" width="105" x="274" y="197"/><rect fill="#FFEDD5" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="269" y="202"/><rect fill="#FFEDD5" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="269" y="223.2969"/><text fill="#000000" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="85" x="284" y="219.9951">Prometheus</text><!--MD5=[1e38ee63cc23f89100e14039e3aadfb2]
+entity Grafana--><rect fill="#FFEDD5" height="36.2969" style="stroke: #A80036; stroke-width: 1.5;" width="73" x="21.5" y="197"/><rect fill="#FFEDD5" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="16.5" y="202"/><rect fill="#FFEDD5" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="16.5" y="223.2969"/><text fill="#000000" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="53" x="31.5" y="219.9951">Grafana</text><!--MD5=[ec4c93e45963a154c97e3947d19a9663]
+link User to Browser--><path d="M110.07,111 C159.65,111 234.13,111 281.26,111 " fill="none" id="User-&gt;Browser" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="286.3,111,277.3,107,281.3,111,277.3,115,286.3,111" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[8001ba1d23eedace9e64b2952c26ab20]
+link Browser to Tournament--><path d="M366.6,111 C406.97,111 471.15,111 522.69,111 " fill="none" id="Browser-&gt;Tournament" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="527.95,111,518.95,107,522.95,111,518.95,115,527.95,111" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="32" x="437.5" y="107.0669">HTTP</text><!--MD5=[5db5e0ff45cc34e3cdf23f983f9cf7a7]
+link Tournament to Bracket--><path d="M672.49,129.09 C733.61,145.85 824.08,170.65 885.63,187.53 " fill="none" id="Tournament-&gt;Bracket" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="890.75,188.93,883.1165,182.7067,885.9255,187.6168,881.0154,190.4259,890.75,188.93" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="76" x="749" y="137.0669">REST / JSON</text><!--MD5=[4e0ca5f19322df382b1b4e8a5082dbc7]
+link Tournament to DB--><path d="M682.99,92.99 C693.08,90.63 703.29,88.25 713,86 C776.61,71.25 849.76,54.52 898.42,43.42 " fill="none" id="Tournament-&gt;DB" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="903.34,42.3,893.68,40.3806,898.4628,43.4013,895.4421,48.1841,903.34,42.3" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="31" x="771.5" y="49.0669">JDBC</text><!--MD5=[1122781200141200ac97624d17ac43ec]
+link Tournament to Cache--><path d="M683.4,111 C757.18,111 865.15,111 919.34,111 " fill="none" id="Tournament-&gt;Cache" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="924.41,111,915.41,107,919.41,111,915.41,115,924.41,111" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="146" x="714" y="107.0669">Кэш публичной сетки</text><!--MD5=[9d716882fdeddfb12c2390e8b7d3f518]
+link Grafana to Prom--><path d="M94.66,215 C139.18,215 215.87,215 268.55,215 " fill="none" id="Grafana-&gt;Prom" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="273.58,215,264.58,211,268.58,215,264.58,219,273.58,215" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="102" x="141" y="211.0669">Запрос метрик</text><!--MD5=[d54e3ff40ae327ade4889d0cc2f7cb92]
+link Prom to Tournament--><path d="M375.75,196.88 C424.85,178.45 500.76,149.95 551.51,130.9 " fill="none" id="Prom-&gt;Tournament" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="556.34,129.08,546.5085,128.4948,551.6584,130.8356,549.3175,135.9854,556.34,129.08" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="87" x="410" y="149.0669">Сбор метрик</text><!--MD5=[e4d970922ad25ba53304e60cecd4579a]
+link Prom to Bracket--><path d="M379.22,214.26 C491.96,212.63 759.78,208.78 885.56,206.97 " fill="none" id="Prom-&gt;Bracket" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="890.71,206.9,881.6538,203.029,885.7105,206.9714,881.7681,211.0282,890.71,206.9" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="87" x="562" y="205.0669">Сбор метрик</text><!--MD5=[cb5905ad48240513b9277a9adc4d099b]
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam defaultFontName DejaVu Sans
+
+actor "Пользователь" as User
+component "Браузер" as Browser #E0F2FE
+component "tournament-service" as Tournament #DCFCE7
+component "bracket-service" as Bracket #DCFCE7
+database "PostgreSQL" as DB #DBEAFE
+database "Redis" as Cache #FEE2E2
+component "Prometheus" as Prom #FFEDD5
+component "Grafana" as Grafana #FFEDD5
+
+User - -> Browser
+Browser - -> Tournament : HTTP
+Tournament - -> Bracket : REST / JSON
+Tournament - -> DB : JDBC
+Tournament - -> Cache : Кэш публичной сетки
+Grafana - -> Prom : Запрос метрик
+Prom ..> Tournament : Сбор метрик
+Prom ..> Bracket : Сбор метрик
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 13:22:07 MSK 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 25.0.5.1+2-1-deb13u1-Debian
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>

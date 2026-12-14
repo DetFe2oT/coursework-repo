@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam defaultFontName DejaVu Sans
+
+actor "Пользователь" as User
+component "Браузер" as Browser #E0F2FE
+component "tournament-service" as Tournament #DCFCE7
+component "bracket-service" as Bracket #DCFCE7
+database "PostgreSQL" as DB #DBEAFE
+database "Redis" as Cache #FEE2E2
+component "Prometheus" as Prom #FFEDD5
+component "Grafana" as Grafana #FFEDD5
+
+User --> Browser
+Browser --> Tournament : HTTP
+Tournament --> Bracket : REST / JSON
+Tournament --> DB : JDBC
+Tournament --> Cache : Кэш публичной сетки
+Grafana --> Prom : Запрос метрик
+Prom ..> Tournament : Сбор метрик
+Prom ..> Bracket : Сбор метрик
+@enduml
