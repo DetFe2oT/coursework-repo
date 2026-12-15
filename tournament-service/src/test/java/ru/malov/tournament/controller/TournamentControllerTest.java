@@ -14,6 +14,7 @@ import java.time.LocalDate;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -92,6 +93,15 @@ class TournamentControllerTest {
         mvc.perform(put(created.getHeader("Location")).header(TOKEN, created.getHeader(TOKEN))
                         .contentType(APPLICATION_JSON).content(UPDATE))
                 .andExpect(status().isConflict());
+    }
+
+    @Test
+    void onlyOrganizerCanDeleteTournament() throws Exception {
+        var created = createTournament();
+        String path = created.getHeader("Location");
+        mvc.perform(delete(path).header(TOKEN, "wrong")).andExpect(status().isForbidden());
+        mvc.perform(delete(path).header(TOKEN, created.getHeader(TOKEN))).andExpect(status().isNoContent());
+        mvc.perform(get(path)).andExpect(status().isNotFound());
     }
 
     @Test
