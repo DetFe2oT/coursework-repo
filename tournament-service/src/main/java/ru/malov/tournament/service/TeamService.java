@@ -16,28 +16,28 @@ public class TeamService {
 
     private static final int MAX_TEAMS = 16;
 
-    private final TournamentService tournaments;
+    private final TournamentAccess access;
     private final TeamRepository teams;
 
-    public TeamService(TournamentService tournaments, TeamRepository teams) {
-        this.tournaments = tournaments;
+    TeamService(TournamentAccess access, TeamRepository teams) {
+        this.access = access;
         this.teams = teams;
     }
 
     public List<TeamResponse> list(long tournamentId) {
-        tournaments.get(tournamentId);
+        access.find(tournamentId);
         return teams.findByTournamentIdOrderByIdAsc(tournamentId).stream().map(TeamResponse::from).toList();
     }
 
     @Transactional
     public TeamResponse add(long tournamentId, String token, String name) {
-        tournaments.lockDraft(tournamentId, token);
+        access.lockDraft(tournamentId, token);
         return save(new TeamEntity(tournamentId, name));
     }
 
     @Transactional
     public TeamResponse rename(long tournamentId, long teamId, String token, String name) {
-        tournaments.lockDraft(tournamentId, token);
+        access.lockDraft(tournamentId, token);
         var team = findTeam(tournamentId, teamId);
         team.setName(name);
         return save(team);
@@ -45,7 +45,7 @@ public class TeamService {
 
     @Transactional
     public void delete(long tournamentId, long teamId, String token) {
-        tournaments.lockDraft(tournamentId, token);
+        access.lockDraft(tournamentId, token);
         teams.delete(findTeam(tournamentId, teamId));
     }
 

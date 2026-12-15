@@ -42,6 +42,7 @@ public class TournamentController {
         TournamentResponse tournament = tournaments.create(request, token);
         return ResponseEntity.created(URI.create("/api/tournaments/" + tournament.id()))
                 .header(ORGANIZER_TOKEN_HEADER, token)
+                .header("X-Organizer-Link", "/organizer.html#" + tournament.id() + "/" + token)
                 .cacheControl(CacheControl.noStore())
                 .body(tournament);
     }
@@ -61,6 +62,12 @@ public class TournamentController {
                                      @RequestHeader(name = ORGANIZER_TOKEN_HEADER, required = false) String token,
                                      @Valid @RequestBody TournamentRequest request) {
         return tournaments.update(id, token, request);
+    }
+
+    @GetMapping("/{id}/organizer")
+    public ResponseEntity<TournamentResponse> organizer(@PathVariable long id,
+            @RequestHeader(name = ORGANIZER_TOKEN_HEADER, required = false) String token) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(tournaments.getForOrganizer(id, token));
     }
 
     @DeleteMapping("/{id}")

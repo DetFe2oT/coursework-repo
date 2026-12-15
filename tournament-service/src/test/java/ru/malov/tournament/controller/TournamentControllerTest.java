@@ -96,6 +96,28 @@ class TournamentControllerTest {
     }
 
     @Test
+    void organizerLinkIsPrivateAndWorksOnlyForItsTournament() throws Exception {
+        var first = createTournament();
+        var second = createTournament();
+        String path = first.getHeader("Location");
+        String token = first.getHeader(TOKEN);
+        String id = path.substring(path.lastIndexOf('/') + 1);
+        assertThat(first.getHeader("X-Organizer-Link")).isEqualTo("/organizer.html#" + id + "/" + token);
+        assertThat(first.getHeader("Cache-Control")).contains("no-store");
+
+        mvc.perform(get(path + "/organizer").header(TOKEN, token))
+                .andExpect(status().isOk())
+                .andExpect(header().doesNotExist(TOKEN))
+                .andExpect(header().doesNotExist("X-Organizer-Link"));
+        mvc.perform(get(path + "/organizer").header(TOKEN, second.getHeader(TOKEN)))
+                .andExpect(status().isForbidden());
+        mvc.perform(post(path + "/teams").header(TOKEN, second.getHeader(TOKEN))
+                        .contentType(APPLICATION_JSON).content("{\"name\":\"Волки\"}"))
+                .andExpect(status().isForbidden());
+        mvc.perform(get(path)).andExpect(header().doesNotExist("X-Organizer-Link"));
+    }
+
+    @Test
     void onlyOrganizerCanDeleteTournament() throws Exception {
         var created = createTournament();
         String path = created.getHeader("Location");

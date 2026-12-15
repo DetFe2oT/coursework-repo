@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Организатор · TourneyHub</title>
+    <style>
+        body { margin: 0; background: #101725; color: #f5f7fb; font: 1.1rem/1.5 system-ui, sans-serif; }
+        main { max-width: 36rem; margin: 12vh auto; padding: 1.5rem; overflow-wrap: anywhere; }
+        strong { color: #84ecd1; }
+        h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; }
+        p { color: #ced7e5; }
+    </style>
+</head>
+<body>
+<main>
+    <strong>TourneyHub · Организатор</strong>
+    <h1>Проверяем доступ…</h1>
+    <p role="status"></p>
+</main>
+<script type="module">
+    const title = document.querySelector("h1");
+    const details = document.querySelector("p");
+    const link = location.hash.match(/^#([0-9]+)\/([a-f0-9-]{36})$/);
+    window.addEventListener("hashchange", () => location.reload());
+
+    if (!link) {
+        title.textContent = "Проверьте ссылку организатора";
+    } else {
+        const [, id, token] = link;
+        try {
+            const response = await fetch(`/api/tournaments/${id}/organizer`, {
+                headers: {"X-Organizer-Token": token},
+                redirect: "error"
+            });
+            if (response.ok) {
+                const tournament = await response.json();
+                title.textContent = tournament.name;
+                details.textContent = `${tournament.discipline} · ${tournament.tournamentDate} · Доступ подтверждён`;
+            } else if (response.status === 403 || response.status === 404) {
+                title.textContent = "Ссылка недействительна";
+            } else {
+                title.textContent = "Попробуйте открыть ссылку позже";
+            }
+        } catch {
+            title.textContent = "Не удалось связаться с сервером";
+        }
+    }
+</script>
+</body>
+</html>
