@@ -35,6 +35,24 @@ TourneyHub)
 Развёртывание (CD): GitHub Actions, GitHub Container Registry, Docker Compose  После успешной проверки ветки `main` GitHub Actions публикует образы в реестре. Когда будет доступен сервер, на нём можно будет автоматически обновлять сервисы через Docker Compose и проверять их состояние.
 
 PS: Вообще последние два пункта можно объеденить как CI/CD)) и была мысля по поводу документации API типа openapi и swaggerui 
+
+## Локальный запуск
+
+Для запуска нужны Docker и Docker Compose. При первом запуске скопируйте настройки из примера и соберите образы из корня проекта.
+
+```bash
+cp .env.example .env
+docker compose up --build --wait
+```
+
+Для повторного запуска достаточно второй команды. В `.env` можно изменить внешние порты `TOURNAMENT_PORT` и `BRACKET_PORT`. Параметры `POSTGRES_*` задают имя базы, пользователя и пароль при первом создании тома.
+
+Проверить состояние сервисов можно по адресам [tournament-service](http://localhost:18080/actuator/health) и [bracket-service](http://localhost:8081/actuator/health). Оба должны вернуть `"status":"UP"`. Только `tournament-service` подключается к PostgreSQL, его проверка состояния включает доступность БД.
+
+Команда `docker compose down` останавливает проект и сохраняет данные PostgreSQL в томе `postgres-data`.
+
+Для запуска `tournament-service` вне Compose нужна доступная база PostgreSQL. Укажите параметры подключения через `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` и `SPRING_DATASOURCE_PASSWORD`.
+
 ## Проверка результата
 
 Для турнира из восьми команд приложение создаёт четыре четвертьфинала, два полуфинала и финал. После ввода семи результатов в сетке остаётся один чемпион. При повторном открытии публичной ссылки видны все результаты, а изменить их через публичный интерфейс нельзя.
