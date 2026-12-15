@@ -8,5 +8,7 @@ import java.util.List;
 
 public interface TournamentRepository extends ListCrudRepository<TournamentEntity, Long> {
 
+    List<TournamentEntity> findAllByOrderByTournamentDateDesc();
+
     List<TournamentEntity> findByStatusOrderByTournamentDateDesc(TournamentStatus status);
 }

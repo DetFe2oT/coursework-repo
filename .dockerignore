@@ -1,6 +1,6 @@
 **
 !pom.xml
 !tournament-service/pom.xml
-!tournament-service/src/**
+!tournament-service/src/main/**
 !bracket-service/pom.xml
-!bracket-service/src/**
+!bracket-service/src/main/**

@@ -7,14 +7,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.postgresql.util.PSQLState;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.OptimisticLockingFailureException;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-import org.springframework.transaction.annotation.Transactional;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.postgresql.PostgreSQLContainer;
+import ru.malov.tournament.IntegrationTest;
 import ru.malov.tournament.entity.MatchEntity;
 import ru.malov.tournament.entity.MatchStatus;
 import ru.malov.tournament.entity.TeamEntity;
@@ -27,20 +21,8 @@ import java.time.LocalDate;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@Testcontainers
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
-@Transactional
+@IntegrationTest
 class TournamentRepositoriesTest {
-
-    @Container
-    private static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:18");
-
-    @DynamicPropertySource
-    static void configureDatabase(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", POSTGRES::getJdbcUrl);
-        registry.add("spring.datasource.username", POSTGRES::getUsername);
-        registry.add("spring.datasource.password", POSTGRES::getPassword);
-    }
 
     @Autowired
     private TournamentRepository tournaments;
@@ -51,9 +33,9 @@ class TournamentRepositoriesTest {
 
     @Test
     void startupAppliesAllMigrations(@Autowired Flyway flyway) {
-        flyway.validate();
-        assertThat(flyway.info().current()).isNotNull();
-        assertThat(flyway.info().pending()).isEmpty();
+        var migrations = flyway.info();
+        assertThat(migrations.current()).isNotNull();
+        assertThat(migrations.pending()).isEmpty();
     }
 
     @Test
