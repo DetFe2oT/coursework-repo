@@ -99,7 +99,7 @@ dialog .button { width: 100%; margin-top: 6px; }
     .brand img { width: 30px; height: 30px; }
     main.wrap { padding-top: 20px; }
     .hero { padding: 24px; background-size: 46% auto, auto; background-position: right -7% top 12px, center; }
-    .hero p { max-width: 78%; font-size: 15px; }
+    .hero p { max-width: 58%; font-size: 15px; }
     .hero br { display: none; }
     .toolbar { margin: 20px 0; flex-direction: column-reverse; gap: 12px; }
     .filters, .search { width: 100%; }
@@ -109,7 +109,7 @@ dialog .button { width: 100%; margin-top: 6px; }
 @media (max-width: 530px) {
     .hero { padding: 22px 18px; background-size: 42% auto, auto; background-position: right -4% top 2px, center; }
     .hero h1 { font-size: 34px; }
-    .hero p { max-width: none; margin-top: 20px; }
+    .hero p { max-width: none; margin-top: max(20px, 18vw - 46px); }
     .filters { padding: 4px; gap: 1px; }
     .bar .plain { font-size: 13px; }
 }
@@ -132,17 +132,39 @@ footer { margin-top: 40px; padding-top: 15px; border-top: 1px solid var(--line);
 .entry { margin-top: 20px; }
 .entry .button { margin-top: 18px; }
 .score-input { display: grid; grid-template-columns: 1fr 100px; align-items: center; gap: 16px; margin: 12px 0; }
-#matches { display: grid; grid-template-columns: repeat(auto-fill, minmax(226px, 1fr)); gap: 16px; margin-top: 18px; }
+#matches { margin-top: 12px; }
+#matches select { max-width: 100%; padding: 8px 14px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: white; font: inherit; }
+#participants { margin-top: 20px; }
+.champion { border-radius: 16px; padding: 24px; padding-right: 28%; margin-bottom: 20px; background: #e6eaff url("/cup.svg") no-repeat right center / auto 100%; }
+.champion span { font-size: 15px; font-weight: 600; color: var(--blue); }
+.champion h2 { font-size: 30px; margin-top: 6px; }
+.bracket { --gap: 44px; display: flex; gap: var(--gap); overflow-x: auto; padding: 18px 0; scroll-snap-type: x proximity; }
+.round { min-width: min(230px, 88%); flex: 1; display: flex; flex-direction: column; scroll-snap-align: start; }
+.round h3 { font-size: 15px; color: var(--muted); font-weight: 600; padding-block: 4px; text-align: center; }
+.slot { flex: 1; min-height: 132px; display: flex; align-items: center; position: relative; }
+.round + .round .slot::before, .round:not(:last-child) .slot::after {
+    content: ""; position: absolute; width: calc(var(--gap) / 2); border-top: 2px solid #b5c3e3;
+}
+.round + .round .slot::before { right: 100%; }
+.round:not(:last-child) .slot::after { left: 100%; height: 50%; border-right: 2px solid #b5c3e3; }
+.slot:nth-of-type(odd)::after { bottom: 0; border-top-right-radius: 8px; }
+.round:not(:last-child) .slot:nth-of-type(even)::after { top: 0; border-top: none; border-bottom: 2px solid #b5c3e3; border-bottom-right-radius: 8px; }
 .game { width: 100%; background: white; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; text-align: left; }
 button.game { border-color: #9daeff; }
 button.game:hover { border-color: var(--blue); box-shadow: 0 3px 12px #2745fc15; }
 .side { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; gap: 10px; }
-.side span { overflow-wrap: anywhere; }
+.side span { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.side.waiting { color: #69738c; }
+.side.selected { box-shadow: inset 4px 0 var(--blue); color: var(--blue); background: var(--tint); }
 .side + .side { border-top: 1px solid var(--line); }
 .side.won { background: #e2f9ef; color: #067551; font-weight: 650; }
 .record { display: block; font-size: 13px; font-weight: 600; color: var(--blue); background: var(--tint); text-align: center; padding: 6px; }
 @media (max-width: 760px) {
     .setup { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .champion { background-size: 38% auto; padding: 18px 34% 18px 16px; }
+    .champion h2 { font-size: 22px; }
+    .bracket { --gap: 30px; }
+    .round { min-width: min(260px, 85%); }
     .draw { gap: 12px; }
     .draw svg { display: none; }
     .topline .actions { gap: 8px; flex-wrap: wrap; }
