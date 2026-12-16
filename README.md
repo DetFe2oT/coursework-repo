@@ -29,7 +29,7 @@ TourneyHub)
 Веб-интерфейс: HTML, CSS, JavaScript, Fetch API HTML и CSS задают вид сетки и форм. JavaScript через Fetch API загружает данные турнира и отправляет результаты матчей. 
 JUnit проверяет жеребьёвку и переход победителей между раундами. Testcontainers запускает временную PostgreSQL. Проверки через HTTP используют оба сервиса и Redis в Compose.
 Запуск приложения: Docker, Docker Compose Docker упаковывает каждый Java-сервис в отдельный образ. Docker Compose запускает оба сервиса вместе с PostgreSQL, Redis, Prometheus и Grafana.
-Сбор метрик:  Spring Boot Actuator, Micrometer, Prometheus Micrometer измеряет время HTTP-запросов и генерации сетки. Actuator предоставляе метрики обоих сервисов по адресу `/actuator/prometheus`. Prometheus периодически собирает и хранит эти данные. |
+Micrometer измеряет длительность HTTP-запросов и генерации сетки. Spring Boot Actuator публикует метрики обоих сервисов по адресу `/actuator/prometheus`. Prometheus собирает и хранит эти данные.
 Визуализация: Grafana На одном дашборде показывает доступность обоих сервисов, время ответа API, число серверных ошибок и длительность генерации сетки по данным Prometheus. 
 Автоматическая проверка (CI):  GitHub Actions  При открытии и обновлении pull request, а также при отправке изменений в `main` запускает `mvn verify` и проверяет сборку Docker-образов обоих сервисов.
 Развёртывание (CD): GitHub Actions, GitHub Container Registry, Docker Compose  После успешной проверки ветки `main` GitHub Actions публикует образы в реестре. Когда будет доступен сервер, на нём можно будет автоматически обновлять сервисы через Docker Compose и проверять их состояние.
@@ -132,6 +132,20 @@ curl -i http://localhost:18080/api/tournaments \
 После записи счёта, жеребьёвки, сброса сетки или удаления турнира сервис удаляет прежний ключ после фиксации транзакции. При сбое Redis запросы продолжают работать через PostgreSQL. Новая версия турнира защищает от чтения старого счёта при восстановлении Redis.
 
 Для запуска без Redis задайте `SPRING_CACHE_TYPE=none`. Для подключения к отдельному Redis используйте `SPRING_DATA_REDIS_HOST` и `SPRING_DATA_REDIS_PORT`.
+
+## Мониторинг
+
+Prometheus опрашивает [tournament-service](http://localhost:18080/actuator/prometheus) и [bracket-service](http://localhost:8081/actuator/prometheus) каждые 5 секунд. На [странице целей](http://localhost:9090/targets) оба сервиса должны быть в состоянии `UP`. Порт задаёт `PROMETHEUS_PORT`.
+
+| Метрика | Что показывает |
+| --- | --- |
+| `http_server_requests_seconds_count` | HTTP-запросы по маршрутам и кодам ответа |
+| `tourneyhub_bracket_draw_seconds_sum` и `_count` | Суммарное время и число расчётов сетки |
+| `tourneyhub_matches_finished_total` | Количество записанных результатов |
+| `tourneyhub_tournaments_finished_total` | Количество завершённых финалов |
+| `cache_gets_total{cache="brackets"}` | Попадания и промахи кэша сеток |
+
+Счётчики относятся к текущему запуску сервисов. История измерений хранится в томе `prometheus-data`.
 
 ## Тесты
 

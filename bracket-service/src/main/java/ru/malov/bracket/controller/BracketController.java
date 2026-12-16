@@ -1,5 +1,7 @@
 package ru.malov.bracket.controller;
 
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,14 +16,16 @@ import java.util.List;
 public class BracketController {
 
     private final BracketService brackets;
+    private final Timer drawTime;
 
-    public BracketController(BracketService brackets) {
+    public BracketController(BracketService brackets, MeterRegistry metrics) {
         this.brackets = brackets;
+        this.drawTime = metrics.timer("tourneyhub.bracket.draw");
     }
 
     @PostMapping("/api/brackets")
     public List<DrawnMatch> draw(@RequestBody List<Long> teamIds) {
-        return brackets.draw(teamIds);
+        return drawTime.record(() -> brackets.draw(teamIds));
     }
 
     @PostMapping("/api/brackets/result")

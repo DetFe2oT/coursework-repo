@@ -1,5 +1,7 @@
 package ru.malov.tournament.service;
 
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -25,15 +27,19 @@ public class MatchService {
     private final BracketClient client;
     private final BracketCache cache;
     private final TransactionTemplate transactions;
+    private final Counter finishedMatches;
+    private final Counter finishedTournaments;
 
     MatchService(TournamentAccess access, TournamentRepository tournaments, MatchRepository matches,
-                 BracketClient client, BracketCache cache, TransactionTemplate transactions) {
+                 BracketClient client, BracketCache cache, TransactionTemplate transactions, MeterRegistry metrics) {
         this.access = access;
         this.tournaments = tournaments;
         this.matches = matches;
         this.client = client;
         this.cache = cache;
         this.transactions = transactions;
+        this.finishedMatches = metrics.counter("tourneyhub.matches.finished");
+        this.finishedTournaments = metrics.counter("tourneyhub.tournaments.finished");
     }
 
     public MatchResponse recordResult(long tournamentId, long matchId, String token, ScoreRequest score) {
@@ -47,7 +53,7 @@ public class MatchService {
                 match.getPosition(), match.getNextMatchId() == null));
 
         // За время HTTP-запроса сетку могли сбросить или записать результат этого же матча.
-        return transactions.execute(status -> {
+        var saved = transactions.execute(status -> {
             var current = access.lockForOrganizer(tournamentId, token);
             var active = readyMatch(current, matchId);
             // Счёт соседнего матча тоже меняет версию турнира, но не мешает сыграть этот матч.
@@ -70,6 +76,11 @@ public class MatchService {
             tournaments.save(current);
             return MatchResponse.from(matches.save(active));
         });
+        finishedMatches.increment();
+        if (saved.nextMatchId() == null) {
+            finishedTournaments.increment();
+        }
+        return saved;
     }
 
     private MatchEntity readyMatch(TournamentEntity tournament, long matchId) {
