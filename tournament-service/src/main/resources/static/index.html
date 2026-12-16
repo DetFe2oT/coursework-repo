@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="/mark.svg">
+    <link rel="stylesheet" href="/style.css">
+    <title>Турниры · TourneyHub</title>
+    <script type="module" src="/home.js"></script>
+</head>
+<body>
+<header>
+    <div class="wrap bar">
+        <a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt="">TourneyHub</a>
+        <button class="plain" id="guide"><svg aria-hidden="true"><use href="/icons.svg#help"/></svg>Как это работает</button>
+    </div>
+</header>
+<main class="wrap">
+    <section class="hero">
+        <h1>Турниры</h1>
+        <p>Проводите соревнования на 4, 8 или 16 команд.<br> Следите за сеткой от жеребьёвки до финала.</p>
+    </section>
+    <div class="toolbar">
+        <div class="filters" role="group" aria-label="Статус турнира">
+            <button data-status="" aria-pressed="true">Все</button>
+            <button data-status="IN_PROGRESS" aria-pressed="false">Идут</button>
+            <button data-status="DRAFT" aria-pressed="false">Черновики</button>
+            <button data-status="FINISHED" aria-pressed="false">Завершены</button>
+        </div>
+        <label class="search">
+            <svg aria-hidden="true"><use href="/icons.svg#search"/></svg>
+            <input id="query" type="search" aria-label="Поиск по названию или дисциплине" placeholder="Название или дисциплина">
+        </label>
+    </div>
+    <div id="list" class="cards" aria-live="polite">Загружаем турниры…</div>
+    <dialog id="help" aria-labelledby="help-title">
+        <form method="dialog" class="row"><h2 id="help-title">Как провести турнир</h2>
+            <button class="square" aria-label="Закрыть"><svg aria-hidden="true"><use href="/icons.svg#close"/></svg></button>
+        </form>
+        <ol>
+            <li>Создайте турнир и сохраните закрытую ссылку организатора. Она даёт право менять данные.</li>
+            <li>Добавьте 4, 8 или 16 команд. После жеребьёвки участники играют на выбывание.</li>
+            <li>Вносите счёт каждого матча. Победитель переходит в следующий раунд автоматически.</li>
+        </ol>
+        <p>Для зрителей есть отдельная публичная ссылка на сетку и результаты.</p>
+    </dialog>
+</main>
+</body>
+</html>
