@@ -30,7 +30,7 @@ TourneyHub)
 JUnit проверяет жеребьёвку и переход победителей между раундами. Testcontainers запускает временную PostgreSQL. Проверки через HTTP используют оба сервиса и Redis в Compose.
 Запуск приложения: Docker, Docker Compose Docker упаковывает каждый Java-сервис в отдельный образ. Docker Compose запускает оба сервиса вместе с PostgreSQL, Redis, Prometheus и Grafana.
 Micrometer измеряет длительность HTTP-запросов и генерации сетки. Spring Boot Actuator публикует метрики обоих сервисов по адресу `/actuator/prometheus`. Prometheus собирает и хранит эти данные.
-Визуализация: Grafana На одном дашборде показывает доступность обоих сервисов, время ответа API, число серверных ошибок и длительность генерации сетки по данным Prometheus. 
+Grafana показывает доступность обоих сервисов, время ответа API, число ошибок, длительность жеребьёвки и использование кэша по данным Prometheus.
 Автоматическая проверка (CI):  GitHub Actions  При открытии и обновлении pull request, а также при отправке изменений в `main` запускает `mvn verify` и проверяет сборку Docker-образов обоих сервисов.
 Развёртывание (CD): GitHub Actions, GitHub Container Registry, Docker Compose  После успешной проверки ветки `main` GitHub Actions публикует образы в реестре. Когда будет доступен сервер, на нём можно будет автоматически обновлять сервисы через Docker Compose и проверять их состояние.
 
@@ -134,6 +134,10 @@ curl -i http://localhost:18080/api/tournaments \
 Для запуска без Redis задайте `SPRING_CACHE_TYPE=none`. Для подключения к отдельному Redis используйте `SPRING_DATA_REDIS_HOST` и `SPRING_DATA_REDIS_PORT`.
 
 ## Мониторинг
+
+После `docker compose up --build --wait` откройте [Grafana](http://localhost:3000/). По умолчанию дашборд TourneyHub открывается без входа с правами просмотра. Порт доступен на локальном компьютере, изменить его можно через `GRAFANA_PORT`. Первые измерения появятся через несколько секунд.
+
+Дашборд и подключение к Prometheus загружаются из [monitoring/grafana](monitoring/grafana). Чтобы увидеть изменения на графиках, проведите жеребьёвку, запишите результат и несколько раз обновите страницу зрителя.
 
 Prometheus опрашивает [tournament-service](http://localhost:18080/actuator/prometheus) и [bracket-service](http://localhost:8081/actuator/prometheus) каждые 5 секунд. На [странице целей](http://localhost:9090/targets) оба сервиса должны быть в состоянии `UP`. Порт задаёт `PROMETHEUS_PORT`.
 
