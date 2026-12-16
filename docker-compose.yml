@@ -25,6 +25,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-tourneyhub}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-tourneyhub}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      BRACKET_SERVICE_URL: http://bracket-service:8081
     depends_on:
       postgres:
         condition: service_healthy
