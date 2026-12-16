@@ -11,12 +11,20 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.Duration;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 
 @Component
 public class BracketClient {
 
     public record DrawnMatch(int roundNumber, int position, Long firstTeamId, Long secondTeamId,
                              Integer nextMatchIndex) {
+    }
+
+    public record MatchResultRequest(long firstTeamId, long secondTeamId, int firstTeamScore, int secondTeamScore,
+                                     int position, boolean finalMatch) {
+    }
+
+    public record MatchResult(long winnerId, Integer nextPosition, Integer nextSlot) {
     }
 
     private final RestClient client;
@@ -29,16 +37,40 @@ public class BracketClient {
     }
 
     public List<DrawnMatch> draw(List<Long> teamIds) {
-        DrawnMatch[] matches;
-        try {
-            matches = client.post().uri("/api/brackets").body(teamIds).retrieve().body(DrawnMatch[].class);
-        } catch (RestClientException exception) {
-            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Сервис сетки недоступен", exception);
-        }
+        var matches = post("/api/brackets", teamIds, DrawnMatch[].class);
         if (!validDraw(matches, teamIds)) {
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Сервис вернул некорректную сетку");
         }
         return List.of(matches);
+    }
+
+    public MatchResult result(MatchResultRequest request) {
+        var result = post("/api/brackets/result", request, MatchResult.class);
+        if (result == null || !validResult(request, result)) {
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Сервис вернул некорректный результат матча");
+        }
+        return result;
+    }
+
+    private boolean validResult(MatchResultRequest request, MatchResult result) {
+        long expectedWinner = request.firstTeamScore() > request.secondTeamScore()
+                ? request.firstTeamId() : request.secondTeamId();
+        if (result.winnerId() != expectedWinner) {
+            return false;
+        }
+        if (request.finalMatch()) {
+            return result.nextPosition() == null && result.nextSlot() == null;
+        }
+        return Objects.equals(result.nextPosition(), request.position() / 2)
+                && Objects.equals(result.nextSlot(), request.position() % 2);
+    }
+
+    private <T> T post(String path, Object request, Class<T> responseType) {
+        try {
+            return client.post().uri(path).body(request).retrieve().body(responseType);
+        } catch (RestClientException exception) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Сервис сетки недоступен", exception);
+        }
     }
 
     private boolean validDraw(DrawnMatch[] matches, List<Long> teamIds) {
