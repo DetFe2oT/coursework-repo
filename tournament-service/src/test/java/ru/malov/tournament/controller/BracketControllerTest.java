@@ -17,6 +17,7 @@ import ru.malov.tournament.service.TournamentService;
 import java.time.LocalDate;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -82,6 +83,34 @@ class BracketControllerTest {
         mvc.perform(post(PATH, id).header(HEADER, "key")).andExpect(status().isConflict());
         assertThat(tournaments.get(id).status()).isEqualTo(TournamentStatus.DRAFT);
         assertThat(matches.count()).isZero();
+    }
+
+    @Test
+    void unavailableBracketServiceLeavesDraftAndScoresUntouched() throws Exception {
+        long draft = createTournament(TournamentStatus.DRAFT);
+        for (int i = 1; i <= 4; i++) {
+            teams.save(new TeamEntity(draft, "Команда " + i));
+        }
+        mvc.perform(post(PATH, draft).header(HEADER, "key")).andExpect(status().isServiceUnavailable());
+        assertThat(tournaments.get(draft).status()).isEqualTo(TournamentStatus.DRAFT);
+        assertThat(matches.count()).isZero();
+
+        long active = createTournament(TournamentStatus.IN_PROGRESS);
+        var match = new MatchEntity(active, 1, 0);
+        match.setFirstTeamId(teams.save(new TeamEntity(active, "Волки")).getId());
+        match.setSecondTeamId(teams.save(new TeamEntity(active, "Соколы")).getId());
+        match.setStatus(MatchStatus.READY);
+        matches.save(match);
+        mvc.perform(post("/api/tournaments/{id}/matches/{matchId}/result", active, match.getId())
+                        .header(HEADER, "key").contentType(APPLICATION_JSON)
+                        .content("{\"firstTeamScore\":0,\"secondTeamScore\":1}"))
+                .andExpect(status().isServiceUnavailable());
+        var saved = matches.findById(match.getId()).orElseThrow();
+        assertThat(saved.getStatus()).isEqualTo(MatchStatus.READY);
+        assertThat(saved.getFirstTeamScore()).isNull();
+        assertThat(saved.getSecondTeamScore()).isNull();
+        assertThat(saved.getWinnerId()).isNull();
+        assertThat(tournaments.get(active).status()).isEqualTo(TournamentStatus.IN_PROGRESS);
     }
 
     private long createTournament(TournamentStatus status) {

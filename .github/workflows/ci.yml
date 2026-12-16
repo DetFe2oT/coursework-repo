@@ -29,6 +29,9 @@ jobs:
       - name: Build images and check container health
         run: docker compose --env-file .env.example up --build --wait --wait-timeout 90
 
+      - name: Test tournaments against both services
+        run: mvn -B -ntp -pl tournament-service -Dtest=TournamentLifecycleIT test
+
       - name: Show container logs on failure
         if: failure()
         run: docker compose --env-file .env.example logs --no-color
