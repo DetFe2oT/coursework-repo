@@ -55,6 +55,10 @@ docker compose up --build --wait
 
 ## API турниров
 
+Откройте [Swagger UI](http://localhost:18080/swagger-ui/index.html) или [описание OpenAPI](http://localhost:18080/v3/api-docs). Для проверки закрытых методов в Swagger UI создайте турнир, скопируйте значение заголовка `X-Organizer-Token` из ответа и введите его через **Authorize**.
+
+Ошибки API возвращаются в формате `application/problem+json`. Поле `status` содержит HTTP-код, `detail` объясняет причину. При ошибке валидации в `fields` перечислены имена полей.
+
 | Запрос | Результат |
 | --- | --- |
 | `POST /api/tournaments` | Создаёт черновик и возвращает `201 Created`. |
