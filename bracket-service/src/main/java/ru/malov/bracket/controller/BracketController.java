@@ -4,6 +4,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import ru.malov.bracket.dto.DrawnMatch;
+import ru.malov.bracket.dto.MatchResult;
+import ru.malov.bracket.dto.MatchResultRequest;
 import ru.malov.bracket.service.BracketService;
 
 import java.util.List;
@@ -20,5 +22,10 @@ public class BracketController {
     @PostMapping("/api/brackets")
     public List<DrawnMatch> draw(@RequestBody List<Long> teamIds) {
         return brackets.draw(teamIds);
+    }
+
+    @PostMapping("/api/brackets/result")
+    public MatchResult result(@RequestBody MatchResultRequest request) {
+        return brackets.result(request);
     }
 }

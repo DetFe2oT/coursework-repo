@@ -4,6 +4,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import ru.malov.bracket.dto.DrawnMatch;
+import ru.malov.bracket.dto.MatchResult;
+import ru.malov.bracket.dto.MatchResultRequest;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -41,5 +43,28 @@ public class BracketService {
             round++;
         }
         return matches;
+    }
+
+    public MatchResult result(MatchResultRequest request) {
+        if (request.firstTeamId() == null || request.firstTeamId() <= 0
+                || request.secondTeamId() == null || request.secondTeamId() <= 0
+                || request.firstTeamId().equals(request.secondTeamId())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "В матче нужны две разные команды");
+        }
+        if (request.position() == null || request.position() < 0 || request.finalMatch() == null
+                || (request.finalMatch() && request.position() != 0)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Некорректная позиция матча");
+        }
+        Integer first = request.firstTeamScore();
+        Integer second = request.secondTeamScore();
+        if (first == null || second == null || first < 0 || second < 0 || first.equals(second)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Укажите неотрицательный счёт без ничьей");
+        }
+
+        long winner = first > second ? request.firstTeamId() : request.secondTeamId();
+        if (request.finalMatch()) {
+            return new MatchResult(winner, null, null);
+        }
+        return new MatchResult(winner, request.position() / 2, request.position() % 2);
     }
 }
