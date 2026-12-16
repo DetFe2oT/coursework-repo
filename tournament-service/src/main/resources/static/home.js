@@ -1,4 +1,5 @@
-import {api, request, element, badge, dateLabel, icon} from "./ui.js";
+import {api, request, element, badge, dateLabel, icon, viewerPath} from "./ui.js";
+import {tournamentForm, showLinks} from "./tournament-form.js";
 
 const list = document.querySelector("#list");
 const query = document.querySelector("#query");
@@ -8,7 +9,7 @@ let status = "";
 
 function card(tournament) {
     const link = element("a", "panel card");
-    link.href = "/tournament.html?id=" + tournament.id;
+    link.href = viewerPath(tournament.id);
     const top = element("div", "row");
     top.append(element("strong", "discipline", tournament.discipline), badge(tournament.status));
     const bottom = element("div", "row");
@@ -34,7 +35,9 @@ function render() {
         };
         empty.append(clear);
     } else {
-        empty.append(element("p", "", "Здесь появятся созданные турниры и их результаты."));
+        const start = element("button", "plain", "Создать первый турнир");
+        start.onclick = create;
+        empty.append(element("p", "", "Здесь появятся созданные турниры и их результаты."), start);
     }
     list.append(empty);
 }
@@ -60,5 +63,15 @@ for (const filter of filters) {
     };
 }
 query.oninput = render;
+function create() {
+    tournamentForm(null, async data => {
+        const {body, headers} = await request(api, {method: "POST", data});
+        query.value = "";
+        filters[0].click();
+        showLinks(body.id, headers.get("X-Organizer-Link"));
+        load();
+    });
+}
+document.querySelector("#create").onclick = create;
 document.querySelector("#guide").onclick = () => document.querySelector("#help").showModal();
 window.addEventListener("pageshow", load);

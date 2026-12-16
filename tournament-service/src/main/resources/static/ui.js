@@ -57,3 +57,49 @@ export function showError(message) {
     box.textContent = message;
     if (message) box.scrollIntoView({block: "nearest"});
 }
+
+export function dialog(title) {
+    const box = element("dialog");
+    const heading = element("div", "row");
+    const close = element("button", "square");
+    close.setAttribute("aria-label", "Закрыть");
+    close.append(icon("close"));
+    close.onclick = () => box.close();
+    heading.append(element("h2", "", title), close);
+    box.setAttribute("aria-label", title);
+    box.append(heading);
+    box.onclose = () => box.remove();
+    document.body.append(box);
+    return box;
+}
+
+export function viewerPath(id) {
+    return "/tournament.html?id=" + id;
+}
+
+export function linkField(title, path) {
+    const group = element("div", "field");
+    const line = element("div", "actions");
+    const input = element("input");
+    input.readOnly = true;
+    input.value = new URL(path, location.origin).href;
+    input.setAttribute("aria-label", title);
+    input.onclick = () => input.select();
+    const copy = element("button", "square secondary");
+    copy.setAttribute("aria-label", "Копировать " + title.toLowerCase());
+    copy.append(icon("copy"));
+    const note = element("small");
+    note.setAttribute("role", "status");
+    copy.onclick = async () => {
+        input.select();
+        try {
+            await navigator.clipboard.writeText(input.value);
+            note.textContent = "Ссылка скопирована";
+        } catch {
+            note.textContent = "Скопируйте выделенную ссылку вручную";
+        }
+    };
+    line.append(input, copy);
+    group.append(element("strong", "", title), line, note);
+    return group;
+}
