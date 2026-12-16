@@ -13,6 +13,7 @@ import java.lang.annotation.Target;
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 @SpringBootTest(properties = {
+        "spring.cache.type=none",
         "spring.datasource.url=jdbc:tc:postgresql:18:///tourneyhub",
         "bracket.service.url=http://127.0.0.1:0"
 })

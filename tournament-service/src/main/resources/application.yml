@@ -1,6 +1,14 @@
 spring:
   application:
     name: tournament-service
+  cache:
+    type: redis
+  data:
+    redis:
+      connect-timeout: 500ms
+      timeout: 500ms
+      repositories:
+        enabled: false
   jackson:
     deserialization:
       accept-float-as-int: false
@@ -11,6 +19,9 @@ server:
   port: 8080
 
 management:
+  health:
+    redis:
+      enabled: false
   endpoints:
     web:
       exposure:
