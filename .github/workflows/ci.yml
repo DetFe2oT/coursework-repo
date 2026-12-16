@@ -12,6 +12,8 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: tourneyhub-ci
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,8 +31,10 @@ jobs:
       - name: Build images and check container health
         run: docker compose --env-file .env.example up --build --wait --wait-timeout 90
 
-      - name: Test tournaments against both services
-        run: mvn -B -ntp -pl tournament-service -Dtest=TournamentLifecycleIT test
+      - name: Test tournaments across a container restart
+        run: >-
+          mvn -B -ntp -pl tournament-service -Dtest=TournamentLifecycleIT
+          -Dtourneyhub.restartProject="$COMPOSE_PROJECT_NAME" test
 
       - name: Show container logs on failure
         if: failure()
