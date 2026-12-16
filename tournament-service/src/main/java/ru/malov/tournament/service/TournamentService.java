@@ -15,10 +15,12 @@ public class TournamentService {
 
     private final TournamentRepository tournaments;
     private final TournamentAccess access;
+    private final BracketCache cache;
 
-    TournamentService(TournamentRepository tournaments, TournamentAccess access) {
+    TournamentService(TournamentRepository tournaments, TournamentAccess access, BracketCache cache) {
         this.tournaments = tournaments;
         this.access = access;
+        this.cache = cache;
     }
 
     public TournamentResponse create(TournamentRequest request, String token) {
@@ -53,6 +55,8 @@ public class TournamentService {
 
     @Transactional
     public void delete(long id, String token) {
-        tournaments.delete(access.lockForOrganizer(id, token));
+        var tournament = access.lockForOrganizer(id, token);
+        cache.invalidateAfterCommit(tournament);
+        tournaments.delete(tournament);
     }
 }

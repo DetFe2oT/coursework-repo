@@ -21,7 +21,7 @@ public class CacheConfig implements CachingConfigurer {
     public static final String BRACKETS = "brackets";
 
     @Bean
-    RedisCacheManagerBuilderCustomizer bracketCache() {
+    RedisCacheManagerBuilderCustomizer bracketCacheCustomizer() {
         var serializer = new JacksonJsonRedisSerializer<>(MatchResponse[].class);
         var config = RedisCacheConfiguration.defaultCacheConfig()
                 .entryTtl(Duration.ofSeconds(30))

@@ -14,6 +14,8 @@ import ru.malov.tournament.entity.TournamentStatus;
 import ru.malov.tournament.repository.MatchRepository;
 import ru.malov.tournament.repository.TournamentRepository;
 
+import java.util.Objects;
+
 @Service
 public class MatchService {
 
@@ -21,14 +23,16 @@ public class MatchService {
     private final TournamentRepository tournaments;
     private final MatchRepository matches;
     private final BracketClient client;
+    private final BracketCache cache;
     private final TransactionTemplate transactions;
 
     MatchService(TournamentAccess access, TournamentRepository tournaments, MatchRepository matches,
-                 BracketClient client, TransactionTemplate transactions) {
+                 BracketClient client, BracketCache cache, TransactionTemplate transactions) {
         this.access = access;
         this.tournaments = tournaments;
         this.matches = matches;
         this.client = client;
+        this.cache = cache;
         this.transactions = transactions;
     }
 
@@ -45,20 +49,25 @@ public class MatchService {
         // За время HTTP-запроса сетку могли сбросить или записать результат этого же матча.
         return transactions.execute(status -> {
             var current = access.lockForOrganizer(tournamentId, token);
-            if (!current.getVersion().equals(tournament.getVersion())) {
-                throw new ResponseStatusException(HttpStatus.CONFLICT, "Турнир уже изменён");
-            }
             var active = readyMatch(current, matchId);
+            // Счёт соседнего матча тоже меняет версию турнира, но не мешает сыграть этот матч.
+            if (!current.getVersion().equals(tournament.getVersion())
+                    && (!active.getFirstTeamId().equals(match.getFirstTeamId())
+                    || !active.getSecondTeamId().equals(match.getSecondTeamId())
+                    || !Objects.equals(active.getNextMatchId(), match.getNextMatchId()))) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Матч уже изменён");
+            }
             active.setFirstTeamScore(score.firstTeamScore());
             active.setSecondTeamScore(score.secondTeamScore());
             active.setWinnerId(result.winnerId());
             active.setStatus(MatchStatus.FINISHED);
             if (active.getNextMatchId() == null) {
                 current.setStatus(TournamentStatus.FINISHED);
-                tournaments.save(current);
             } else {
                 advanceWinner(active, result);
             }
+            cache.invalidateAfterCommit(current);
+            tournaments.save(current);
             return MatchResponse.from(matches.save(active));
         });
     }

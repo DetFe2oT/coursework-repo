@@ -25,21 +25,23 @@ public class BracketService {
     private final TeamRepository teams;
     private final MatchRepository matches;
     private final BracketClient client;
+    private final BracketCache cache;
     private final TransactionTemplate transactions;
 
     BracketService(TournamentAccess access, TournamentRepository tournaments, TeamRepository teams,
-                   MatchRepository matches, BracketClient client, TransactionTemplate transactions) {
+                   MatchRepository matches, BracketClient client, BracketCache cache, TransactionTemplate transactions) {
         this.access = access;
         this.tournaments = tournaments;
         this.teams = teams;
         this.matches = matches;
         this.client = client;
+        this.cache = cache;
         this.transactions = transactions;
     }
 
     public List<MatchResponse> get(long id) {
-        access.find(id);
-        return listMatches(id);
+        var tournament = access.find(id);
+        return List.of(cache.read(id, tournament.getVersion()));
     }
 
     public List<MatchResponse> draw(long id, String token) {
@@ -60,9 +62,10 @@ public class BracketService {
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "Турнир изменился во время жеребьёвки");
             }
             saveMatches(id, draw);
+            cache.invalidateAfterCommit(current);
             current.setStatus(TournamentStatus.IN_PROGRESS);
             tournaments.save(current);
-            return listMatches(id);
+            return cache.load(id);
         });
     }
 
@@ -80,17 +83,13 @@ public class BracketService {
             }
         }
         matches.deleteByTournamentId(id);
+        cache.invalidateAfterCommit(tournament);
         tournament.setStatus(TournamentStatus.DRAFT);
         tournaments.save(tournament);
     }
 
     private List<Long> teamIds(long id) {
         return teams.findByTournamentIdOrderByIdAsc(id).stream().map(TeamEntity::getId).toList();
-    }
-
-    private List<MatchResponse> listMatches(long id) {
-        return matches.findByTournamentIdOrderByRoundNumberAscPositionAsc(id).stream()
-                .map(MatchResponse::from).toList();
     }
 
     private void saveMatches(long id, List<BracketClient.DrawnMatch> draw) {
