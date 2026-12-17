@@ -3,22 +3,33 @@ left to right direction
 skinparam shadowing false
 skinparam componentStyle rectangle
 skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #17233E
+skinparam backgroundColor #FFFFFF
+skinparam arrowColor #516483
+skinparam arrowFontColor #3F5272
+skinparam componentBorderColor #516483
+skinparam databaseBorderColor #516483
+skinparam actorBorderColor #2847CC
+skinparam actorBackgroundColor #E6EAFF
+skinparam roundCorner 12
 
-actor "Пользователь" as User
-component "Браузер" as Browser #E0F2FE
-component "tournament-service" as Tournament #DCFCE7
-component "bracket-service" as Bracket #DCFCE7
-database "PostgreSQL" as DB #DBEAFE
-database "Redis" as Cache #FEE2E2
+actor "Организатор" as Owner
+actor "Зритель" as Viewer
+component "Браузер" as Browser #E6EAFF
+component "**tournament-service**\nСтраницы, API и права" as Tournament #DDF7ED
+component "**bracket-service**\nЖеребьёвка и победитель" as Bracket #DDF7ED
+database "PostgreSQL 18\nТурниры, команды, матчи" as DB #DBEAFE
+database "Redis 7\nСетка на 30 секунд" as Cache #FEE2E2
 component "Prometheus" as Prom #FFEDD5
 component "Grafana" as Grafana #FFEDD5
 
-User --> Browser
+Owner --> Browser : Управление
+Viewer --> Browser : Просмотр
 Browser --> Tournament : HTTP
 Tournament --> Bracket : REST / JSON
 Tournament --> DB : JDBC
-Tournament --> Cache : Кэш публичной сетки
-Grafana --> Prom : Запрос метрик
-Prom ..> Tournament : Сбор метрик
-Prom ..> Bracket : Сбор метрик
+Tournament --> Cache : Spring Cache
+Grafana --> Prom : PromQL
+Prom ..> Tournament : Метрики
+Prom ..> Bracket : Метрики
 @enduml
