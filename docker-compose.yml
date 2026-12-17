@@ -25,6 +25,7 @@ services:
       retries: 5
 
   tournament-service:
+    image: ${TOURNAMENT_IMAGE:-}
     build:
       context: .
       target: tournament-service
@@ -47,6 +48,7 @@ services:
       retries: 6
 
   bracket-service:
+    image: ${BRACKET_IMAGE:-}
     build:
       context: .
       target: bracket-service
