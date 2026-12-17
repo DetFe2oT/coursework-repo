@@ -9,7 +9,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-@OpenAPIDefinition(info = @Info(title = "TourneyHub", version = "1.0",
+@OpenAPIDefinition(info = @Info(title = "TourneyHub", version = "1.0.0",
         description = "Создайте турнир и введите токен из заголовка X-Organizer-Token через Authorize."))
 @SecurityScheme(name = "organizer", type = SecuritySchemeType.APIKEY,
         in = SecuritySchemeIn.HEADER, paramName = "X-Organizer-Token")
